@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flare Watch: the internet's biggest DDoS attacks, tracked weekly</title>
+<!-- Flare Watch: an independent monitor of record DDoS attacks, the botnets behind them and the shields that stop them.
+     By Astra. Started 2026-12-03. Everything is drawn from data/monitor.js; the weekly digest lives in digest/.
+     Look: the Anthropic IPO guide's system, recolored like a solar flare. Not affiliated with Cloudflare. -->
+<meta name="description" content="An independent monitor of the internet's biggest DDoS attacks: the 31.4 Tbps record, the botnets behind it, the shields that stop it, a projection to 2030 and a weekly digest. By Astra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://findastra.github.io/cloudflaring/">
+<meta property="og:title" content="Flare Watch">
+<meta property="og:description" content="The internet's biggest DDoS attacks, the botnets behind them and the shields that stop them. Updated weekly. By Astra.">
+<meta property="og:image" content="https://findastra.github.io/cloudflaring/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://findastra.github.io/cloudflaring/preview.png">
+<meta name="theme-color" content="#17110e">
+<link rel="icon" href="assets/photostar.svg">
+<link rel="canonical" href="https://findastra.github.io/cloudflaring/">
+<link rel="stylesheet" href="assets/flare.css?v=20261203a">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="fl a"></div><div class="fl b"></div><div class="fl c"></div></div>
+<main class="wrap">
+  <header>
+    <div class="kick">Independent DDoS monitor <i>·</i> from Cloudflare's public reports <i>·</i> by Astra</div>
+    <h1 class="stack" id="title" aria-label="Flare Watch"><span class="l1">FLARE WATCH</span><span class="l2" aria-hidden="true">FLARE WATCH</span><span class="l3" aria-hidden="true">FLARE WATCH</span></h1>
+    <div class="live">
+      <span class="badge">LIVE</span>
+      <nav class="nav" aria-label="Sections"><a href="#monitor">Monitor</a><a href="#model">Model</a><a href="#botnets">Botnets</a><a href="#shields">Shields</a><a href="#learn">Learn</a><a href="#read">The read</a><a class="hot" href="digest/">Weekly digest</a><a href="#path">Get into it</a></nav>
+    </div>
+    <div class="clock" id="clock">Boise</div>
+    <p class="lede" data-rich>The internet's biggest DDoS attacks, the botnets behind them and the shields that stop them, tracked from Cloudflare's public reports and checked every week. The record is **31.4 Tbps**, and it lasted **35 seconds**. [3]</p>
+    <div class="tlwrap"><div class="tl" id="tl"></div></div>
+  </header>
+
+  <section class="sec" id="monitor">
+    <div class="n">01</div>
+    <div>
+      <h2 class="h">Right now <small>status board</small></h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="model">
+    <div class="n">02</div>
+    <div>
+      <h2 class="h">The model <small>where this is heading</small></h2>
+      <p class="p" data-rich>Cloudflare doesn't publish a forecast number. It has published the shape: looking back at ten years of attacks, it found growth is **exponential, not linear**, with a different slope for each kind of attack. [5] So this chart runs Cloudflare's own growth rates forward. The rates are theirs; the projection is ours.</p>
+      <div class="chart">
+        <div class="legend">
+          <span><i style="--c:var(--flare)"></i>Record attack</span>
+          <span><i class="dash" style="--c:var(--flare)"></i>Base case: decade rate</span>
+          <span><i class="dot" style="--c:var(--ember)"></i>Boom case: 2025 rate</span>
+          <span><i style="--c:var(--ice)"></i>Capacity (dashed = projected)</span>
+        </div>
+        <div id="modelchart"></div>
+        <p class="cap">Log scale. Dashed and dotted lines are extrapolations of Cloudflare's published rates, not a Cloudflare forecast.</p>
+      </div>
+      <div class="tips" id="modeltips"></div>
+      <p class="note" data-rich>**The key finding:** from a 309 Gbps attack in 2013 to 31.4 Tbps now, records have grown about **40% a year**. [5][3] That's almost exactly Cloudflare's current capacity growth, about **41% a year**. Long run, attacks and defense are neck and neck. The risk is a slowing build rate meeting another boom year like 2025.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="shift">
+    <div class="n">03</div>
+    <div>
+      <h2 class="h">Fewer giants, more swarms <small>the 2026 shift</small></h2>
+      <div class="two">
+        <div class="chart mini"><div class="t" id="giantst"></div><div id="giants"></div><p class="cap" id="giantsn"></p></div>
+        <div class="chart mini"><div class="t" id="swarmst"></div><div id="swarms"></div><p class="cap" id="swarmsn"></p></div>
+      </div>
+      <p class="p" data-rich>After police took down four giant IoT botnets on Mar 19, attacks over 1 Tbps fell from 805 in Q2 to 251 in Q3, a drop of nearly 69%. [1][12] Meanwhile the small ones exploded: 18.2 million network-layer attacks in Q3, up 208% from a year earlier, 96% of them over in under 10 minutes. That pattern is the signature of DDoS-for-hire "booter" services. [1] With a quarter still to go, 2026 has already passed all of 2025. [2][3]</p>
+    </div>
+  </section>
+
+  <section class="sec" id="botnets">
+    <div class="n">04</div>
+    <div>
+      <h2 class="h">The botnets <small>who does the shooting</small></h2>
+      <p class="p">A botnet is an army of hijacked devices, mostly cheap routers, cameras and TV boxes, that one operator can aim at a target. These seven made the news. Green means taken down, red means still running.</p>
+      <div class="cards" id="botnetcards"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="shields">
+    <div class="n">05</div>
+    <div>
+      <h2 class="h">The shields <small>who takes the punch</small></h2>
+      <p class="p" data-rich>Big networks absorb attacks by being bigger than them and dropping junk automatically, close to where it enters. Cloudflare isn't a white-hat hacker; it's the shield. And on the evidence, it's very good at taking a punch: every record on this page was stopped automatically. [3][4]</p>
+      <div class="cards three" id="shieldcards"></div>
+      <p class="p mut" id="also"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="origin">
+    <div class="n">06</div>
+    <div>
+      <h2 class="h">Where it comes from <small>where the bots live</small></h2>
+      <div class="two">
+        <div class="chart" id="srcH1"></div>
+        <div class="chart" id="srcKim"></div>
+      </div>
+      <p class="note" data-rich>**Careful reading these:** a "source country" is where the hijacked devices and proxies sit, not where the attacker lives. [32] Brazil tops both lists this year. In late 2025 the top source was Bangladesh. [3]</p>
+    </div>
+  </section>
+
+  <section class="sec" id="learn">
+    <div class="n">07</div>
+    <div>
+      <h2 class="h">Learn the basics <small>tap a question</small></h2>
+      <div class="qa">
+        <details open><summary>What is a DDoS attack?</summary><div class="ans">
+          <p data-rich>Distributed denial of service: thousands or millions of hijacked devices send junk at one target at once, until real visitors can't get through. Most are small and short; in Q3 2026, 98% stayed under 1 Gbps. [1] Small is relative, though: 100 Mbps is enough to knock over an ordinary server or website. [2]</p></div></details>
+        <details><summary>Network layer or application layer? Aren't they all on networks?</summary><div class="ans">
+          <p data-rich>Everything travels over the network. The layer is which part of the stack the attack wears out. **Network-layer** attacks (layers 3 and 4) flood the pipes and routers with raw packets: UDP floods, SYN floods, DNS amplification. They're measured in bits and packets per second.</p>
+          <p data-rich>**Application-layer** attacks (layer 7) send real-looking web requests, so the server has to do real work for each one. They're measured in requests per second. In late 2025, network-layer attacks were 78% of everything Cloudflare saw. [3]</p></div></details>
+        <details><summary>What do Tbps, packets/s and requests/s measure?</summary><div class="ans">
+          <p data-rich>Bits per second shows how much bandwidth an attack eats. Packets per second shows how hard it hits routers and firewalls. Requests per second shows how hard it hits apps. They grow at different speeds: over roughly ten years, record bandwidth rose 20x, packets 10x and requests 70x. [5]</p></div></details>
+        <details><summary>What are reflection and amplification?</summary><div class="ans">
+          <p data-rich>The attacker sends small questions to open servers on the internet, with the victim's address forged as the sender. The servers answer the victim with much bigger replies. DNS and CLDAP (a Windows directory protocol) are favorites; CLDAP replies can be tens to hundreds of times bigger than the question. [2] Attackers switch fast: in Q3 2026, CLDAP floods collapsed 99.5% while DNS amplification rose 215%. [1]</p></div></details>
+        <details><summary>Why do the record attacks last only seconds?</summary><div class="ans">
+          <p data-rich>A 35-second burst is over before any alert reaches a person, and its aftershocks (timeouts, rerouting) can last hours. [2] That's why defense has to be automatic. On Cloudflare, every server spots and drops attack packets on its own, before they use any of its processing time. [4]</p></div></details>
+        <details><summary>How do botnets get their names?</summary><div class="ans">
+          <p data-rich>Usually the researchers who find them pick the name, often from strings inside the malware or the code it borrows. XLab named Kimwolf after what the malware prints when it runs and the wolfSSL library it uses. [13] Aisuru's code has a function called `AIRASHI_RC4`, which tied it to an older botnet named AIRASHI. [11] Kimwolf's control domain even reached #1 in Cloudflare's domain rankings, because millions of hijacked devices kept calling home. [13]</p></div></details>
+        <details><summary>Who runs them? Is this organized crime?</summary><div class="ans">
+          <p data-rich>Less mafia, more small businesses selling crime as a service. The four botnets taken down in March were rented out to other criminals. [40] Kimwolf mostly sold hijacked home connections as proxies: 96.5% of its commands were proxy jobs, not attacks. [13] Reporter Brian Krebs traced Kimwolf to a botmaster who goes by "Dort"; as of his February report, nobody had been arrested or charged. [21] Canada and Germany ran operations against alleged operators alongside the US takedown. [12]</p>
+          <p data-rich>Some DDoS is political instead. Within 72 hours of the Feb 28 strikes on Iran, researchers logged 149 hacktivist DDoS claims against 110 organizations in 16 countries. [2]</p></div></details>
+        <details><summary>Do they keep coming back?</summary><div class="ans">
+          <p data-rich>Yes. Mirai's source code leaked years ago and new botnets still reuse it; Evooo1Bot runs Mirai's DDoS engine. [17] Dysphoria grew out of jackskid and fbot code and was spotted six days after the March takedown. [16] Cloudflare's latest report says new IoT variants keep emerging, so takedowns buy time rather than end the problem. [1]</p></div></details>
+        <details><summary>Why is IoT such a big deal?</summary><div class="ans">
+          <p data-rich>Cheap routers, cameras and TV boxes ship with weak passwords, rarely get updates and sit on fast home connections. They're the raw material of every botnet above. Laws are catching up: in the EU, makers have had to report actively exploited bugs within 24 hours since Sep 11, 2026, and the full security rules arrive Dec 11, 2027, with fines up to €15 million or 2.5% of worldwide revenue. [26] In the US, the FCC's Cyber Trust Mark label isn't on shelves yet; a commissioner hopes for labeled products within a year. [27]</p></div></details>
+        <details><summary>Is everyone getting better at security because of the geopolitical tension?</summary><div class="ans">
+          <p data-rich>Organizations are adapting; skills aren't keeping up. 91% of the largest organizations changed their cyber strategy because of geopolitical volatility, and 64% now plan for politically motivated attacks. [25] Confidence is falling anyway: 31% have low confidence their country can handle a major cyber incident, up from 26%. [25]</p>
+          <p data-rich>In ISC2's survey of more than 16,000 security professionals, 59% reported critical or significant skills shortages, up from 44% a year earlier, and 88% said a shortage caused at least one significant incident. [24]</p></div></details>
+        <details><summary>Is Cloudflare a public company?</summary><div class="ans">
+          <p>Yes. It trades on the New York Stock Exchange under the ticker NET. This site only tracks attacks; nothing here is investment advice.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stop">
+    <div class="n">08</div>
+    <div>
+      <h2 class="h">Can we stop them? <small>the honest answer</small></h2>
+      <p class="p">Not from being launched. Mostly from working, for anyone behind a big shield. Four things are doing the work:</p>
+      <div class="tips" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tip"><div class="t">Defense at the edge</div><p data-rich>On Election Day 2026, Cloudflare saw no significant DDoS across 1,400+ election sites. [28] The 31.4 Tbps record was stopped with no engineer paged. [4]</p></div>
+        <div class="tip"><div class="t">Takedowns</div><p data-rich>Attacks over 1 Tbps fell nearly 69% after the March botnet takedowns, but new variants keep coming. [1]</p></div>
+        <div class="tip"><div class="t">Safer devices</div><p data-rich>EU rules (2026 to 2027) and the coming US label go after the weak devices botnets are built from. [26][27]</p></div>
+        <div class="tip"><div class="t">Internet providers</div><p data-rich>800+ networks use Cloudflare's free botnet feed to find and clean up infected customers. [1]</p></div>
+      </div>
+      <p class="note" data-rich>**The catch:** unprotected servers are still easy targets. A 100 Mbps attack can take one down, and a 100 Gbps attack can knock most unprotected data centers offline. [2]</p>
+    </div>
+  </section>
+
+  <section class="sec" id="read">
+    <div class="n">09</div>
+    <div>
+      <h2 class="h">The read <small>analysis, Dec 3, 2026</small></h2>
+      <div class="read">
+        <ol>
+          <li data-rich>**The long-run race is a dead heat.** Records have grown about 40% a year since 2013 [5][3]; Cloudflare's capacity is growing about 41% a year. [8][4] If both hold, the biggest attack stays near 6% of the network.</li>
+          <li data-rich>**The danger is a slowing build rate meeting a boom year.** Capacity growth fell from about 63% a year (2020 to 2024) to about 41% [7][8][4], while 2025 showed attacks can grow 8x in a single year. [3]</li>
+          <li data-rich>**Giants follow a botnet boom-and-bust cycle.** The top records came from one family, Aisuru-Kimwolf, and the 1 Tbps+ count dropped after the March takedown. [1] The next record comes when the next Aisuru-class botnet matures. Watch Dysphoria, which claims 4 Tbps [16], and Evooo1Bot. [17]</li>
+          <li data-rich>**Swarms keep compounding regardless.** Network-layer attacks tripled in 2025 and 2026 passed that total with a quarter to go. [3][2][1]</li>
+          <li data-rich>**Cloudflare's 2026 call hasn't landed yet.** Its March threat report expected records to keep breaking [6]; through the Q3 report, 31.4 Tbps still stands. [1]</li>
+          <li data-rich>**Real headroom is thinner than 6%.** 500 Tbps is a global total. Anycast spreads an attack across data centers [5], but the practical limit is capacity near wherever the bots cluster.</li>
+        </ol>
+        <p class="by">analysis by Claude, for Astra</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="digest">
+    <div class="n">10</div>
+    <div>
+      <h2 class="h">Weekly digest <small id="dgh">newest edition</small></h2>
+      <div class="dg" id="dg"></div>
+      <a class="btn" href="digest/">Read the full digest →</a>
+    </div>
+  </section>
+
+  <section class="sec" id="path">
+    <div class="n">11</div>
+    <div>
+      <h2 class="h">Get into it <small>becoming a defender</small></h2>
+      <p class="p" data-rich>Cloudflare's DDoS team builds the systems that spot and drop attacks. A 2026 posting for **Software Engineer, DDoS** asks for **3 to 5 years** of experience. Its tools are written mostly in **Rust**, with Lua, C and **eBPF**, and the analytics run on **Go**, Kafka and ClickHouse. It wants the core protocols (IP, TCP, UDP, DNS, TLS, HTTP/1 to 3, QUIC), the Linux network stack and SQL on big time-series data, and **no degree is required**. [23]</p>
+      <p class="p" data-rich>Rather work with heat than packets? Cloudflare's hardware engineers design how its servers stay cool. Its Gen 12 servers are 100% air-cooled, tested from 5 to 40°C and run at 28 to 35°C in the field. Fan power scales with the cube of fan speed, so bigger, slower fans cut cooling power by up to 50%. The buildings themselves are mostly colocation sites, so the cooling plants belong to the data center operators. [22]</p>
+      <div class="steps">
+        <div class="step"><div class="t">Learn how packets move</div><p>TCP/IP, DNS and BGP: how the internet routes traffic, and which part each attack abuses.</p></div>
+        <div class="step"><div class="t">Live in Linux</div><p>Capture your own traffic with tcpdump or Wireshark and learn to read it.</p></div>
+        <div class="step"><div class="t">Pick up Rust or Go</div><p data-rich>The languages Cloudflare's DDoS tooling is written in. [23]</p></div>
+        <div class="step"><div class="t">Drop packets yourself</div><p>Write a tiny XDP/eBPF filter in a virtual machine lab that drops traffic by rule. Only ever on networks you own.</p></div>
+        <div class="step"><div class="t">Read the data</div><p>Cloudflare Radar publishes attack trends. Practice SQL on time series and write up what you find.</p></div>
+        <div class="step"><div class="t">Show the work</div><p>Publish write-ups and small tools on GitHub, like this site.</p></div>
+      </div>
+      <p class="note" data-rich>**The field needs people:** 59% of security teams report critical or significant skills shortages. [24]</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sources">
+    <div class="n">12</div>
+    <div>
+      <h2 class="h">Sources <small>every number, linked</small></h2>
+      <ol class="refs" id="refs"></ol>
+    </div>
+  </section>
+
+  <p class="disc">Independent project by Astra. Not affiliated with, sponsored or endorsed by Cloudflare, Inc. or any company named here; Cloudflare is a trademark of Cloudflare, Inc. Numbers come from the public sources above. Projections are our extrapolations, not anyone's forecast. Nothing here is investment advice.</p>
+  <p class="credits">Built with Claude (Opus 5.5), Dec 3, 2026 · fonts: Anton, Bungee, Caveat, Space Mono (SIL OFL)</p>
+  <footer class="foot"><span class="ft">By Astra</span><img class="sp" src="assets/claude-spark.png" alt=""><img class="star" src="assets/photostar.svg" alt="photostar"><img class="sp" src="assets/claude-spark.png" alt=""><span class="ft">Find Out More</span><a href="https://github.com/findastra" title="GitHub: findastra"><svg viewBox="0 0 24 24" class="gh" aria-label="GitHub"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.830c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.160 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.4-1.23.71-1.51-2.51-.29-5.150-1.260-5.150-5.58 0-1.23.44-2.24 1.16-3.030-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.7 10.7 0 0 1 12 6.12c.95 0 1.9.13 2.8.38 2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.65 5.29-5.17 5.57.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a></footer>
+</main>
+<script src="data/monitor.js?v=20261203a"></script>
+<script src="assets/flare.js?v=20261203a"></script>
+</body>
+</html>

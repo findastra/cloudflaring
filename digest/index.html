@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flare Watch Weekly Digest</title>
+<!-- Flare Watch weekly digest. By Astra. index.html draws the newest edition; ?edition=YYYYMMDD draws an older one
+     (only ids listed in editions.js load). Each edition is one data file: editions/digest-YYYYMMDD.js. -->
+<meta name="description" content="Every week: what happened in DDoS attacks, botnets and the shields that stop them, with a source for every claim. By Astra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://findastra.github.io/cloudflaring/digest/">
+<meta property="og:title" content="Flare Watch Weekly Digest">
+<meta property="og:description" content="What happened in DDoS attacks, botnets and the shields that stop them this week. By Astra.">
+<meta property="og:image" content="https://findastra.github.io/cloudflaring/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17110e">
+<link rel="icon" href="../assets/photostar.svg">
+<link rel="canonical" href="https://findastra.github.io/cloudflaring/digest/">
+<link rel="stylesheet" href="../assets/flare.css?v=20261203a">
+<style>
+#title{font-size:clamp(70px,16vw,176px)}
+.intro{margin:22px 0 0;max-width:780px}
+.intro p{font-size:15.5px;line-height:1.65;margin-top:10px}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 0}
+.toc a{display:block;background:rgba(34,25,21,.86);border:2px solid var(--line);border-radius:12px;padding:9px 11px 10px;font-size:12.5px;line-height:1.35}
+.toc a:hover,.toc a:focus-visible{border-color:var(--flare);box-shadow:0 0 12px rgba(255,138,43,.35);outline:none}
+.toc a span{display:block;font-family:Blk;font-size:14px;color:var(--ember);margin-bottom:2px}
+hr{border:0;border-top:2px solid var(--line);margin:32px 0 6px}
+.item{display:grid;grid-template-columns:58px 1fr;gap:0 6px;margin-top:26px;scroll-margin-top:16px}
+.item .card{--c:var(--flare)}
+.item:nth-child(3n+2) .card{--c:var(--amber)}.item:nth-child(3n) .card{--c:var(--ice)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.it{font-family:Blk;font-size:20px;line-height:1.25;color:var(--ink);text-transform:uppercase;letter-spacing:.3px}
+.tag{font-family:SM;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--c);border:2px solid var(--c);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.card .p{max-width:none}
+.why{font-size:14px;line-height:1.6;color:var(--mut);margin-top:14px;border-left:3px solid var(--c);padding-left:12px}
+.why b{color:var(--ink)}
+.go{display:block;font-weight:700;font-size:13.5px;color:var(--amber);margin-top:8px;word-break:break-word}
+.go::before{content:"↗ ";color:var(--flare)}
+.go:hover,.go:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:3px;outline:none}
+.past{margin-top:34px;font-size:13px;color:var(--mut)}
+.past a{color:var(--amber);margin-right:12px;text-decoration:underline;text-underline-offset:3px}
+.past a[aria-current]{color:var(--ink);text-decoration:none}
+.home{display:inline-block;margin-top:24px;font-family:Blk;font-size:13px;color:var(--flare)}
+@media (max-width:860px){.toc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.item{grid-template-columns:1fr}.it{font-size:17px}.toc{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="fl a"></div><div class="fl b"></div><div class="fl c"></div></div>
+<main class="wrap">
+  <header>
+    <div class="kick"><a href="../">Flare Watch</a> <i>·</i> <span id="edition">Weekly Digest</span></div>
+    <h1 class="stack" id="title" aria-label="Weekly Digest"><span class="l1">WEEKLY DIGEST</span><span class="l2" aria-hidden="true">WEEKLY DIGEST</span><span class="l3" aria-hidden="true">WEEKLY DIGEST</span></h1>
+    <div class="live"><span class="badge">LIVE</span><nav class="nav" aria-label="Pages"><a href="../">Monitor</a><a href="../#model">Model</a><a href="../#botnets">Botnets</a><a href="../#read">The read</a></nav></div>
+    <div class="intro" id="intro"></div>
+    <nav class="toc" id="toc" aria-label="This week's items"></nav>
+  </header>
+  <hr>
+  <div id="items"></div>
+  <p class="past" id="past"></p>
+  <a class="home" href="../">← Back to the monitor</a>
+  <p class="disc">Independent project by Astra. Not affiliated with, sponsored or endorsed by Cloudflare, Inc. or any company named here. Every item links its sources. Nothing here is investment advice.</p>
+  <footer class="foot"><span class="ft">By Astra</span><img class="sp" src="../assets/claude-spark.png" alt=""><img class="star" src="../assets/photostar.svg" alt="photostar"><img class="sp" src="../assets/claude-spark.png" alt=""><span class="ft">Find Out More</span><a href="https://github.com/findastra" title="GitHub: findastra"><svg viewBox="0 0 24 24" class="gh" aria-label="GitHub"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.830c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.160 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.4-1.23.71-1.51-2.51-.29-5.150-1.260-5.150-5.58 0-1.23.44-2.24 1.16-3.030-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.7 10.7 0 0 1 12 6.12c.95 0 1.9.13 2.8.38 2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.65 5.29-5.17 5.57.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a></footer>
+</main>
+<script src="editions.js?v=20261203a"></script>
+<script>
+(function () {
+  'use strict';
+  var ids = window.DIGEST_EDITIONS || [];
+  var asked = new URLSearchParams(location.search).get('edition');
+  var id = ids.indexOf(asked) >= 0 ? asked : ids[0];
+  function $(i) { return document.getElementById(i); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function rich(parent, text) {
+    var re = /\*\*(.+?)\*\*|`(.+?)`/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      parent.appendChild(m[1] != null ? el('b', null, m[1]) : el('code', null, m[2]));
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+    return parent;
+  }
+  if (!id) { $('items').appendChild(el('p', 'fail', 'No editions yet.')); return; }
+  var s = document.createElement('script');
+  s.src = 'editions/digest-' + id + '.js';
+  s.onerror = function () { $('items').appendChild(el('p', 'fail', 'This edition could not load.')); };
+  s.onload = function () {
+    var e = window.FLARE_DIGEST; if (!e) return;
+    document.title = 'Flare Watch Weekly Digest · ' + e.week;
+    $('edition').textContent = 'Weekly Digest · Edition ' + e.number + ' · ' + e.week;
+    e.intro.forEach(function (t) { rich($('intro').appendChild(el('p')), t); });
+    e.items.forEach(function (it, i) {
+      var n = String(i + 1).padStart(2, '0'), slug = 'item-' + n;
+      var a = el('a'); a.href = '#' + slug; a.appendChild(el('span', null, n)); a.appendChild(document.createTextNode(it.title)); $('toc').appendChild(a);
+      var sec = el('section', 'item'); sec.id = slug;
+      var num = el('div', 'n', n); sec.appendChild(num);
+      var card = el('article', 'card'), hr = el('div', 'hrow');
+      hr.appendChild(el('h2', 'it', it.title)); if (it.tag) hr.appendChild(el('span', 'tag', it.tag)); card.appendChild(hr);
+      it.text.forEach(function (t) { rich(card.appendChild(el('p', 'p')), t); });
+      if (it.why) { var w = el('p', 'why'); w.appendChild(el('b', null, 'Why it matters: ')); rich(w, it.why); card.appendChild(w); }
+      (it.links || []).forEach(function (l) { var g = el('a', 'go', l.label); g.href = l.href; g.target = '_blank'; g.rel = 'noopener'; card.appendChild(g); });
+      sec.appendChild(card); $('items').appendChild(sec);
+    });
+    if (ids.length > 1) {
+      var p = $('past'); p.appendChild(document.createTextNode('All editions: '));
+      ids.forEach(function (x) { var l = el('a', null, x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6)); l.href = '?edition=' + x; if (x === id) l.setAttribute('aria-current', 'page'); p.appendChild(l); });
+    }
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
