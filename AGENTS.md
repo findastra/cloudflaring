@@ -8,9 +8,11 @@ weekly digest on there and use the Anthropic IPO style").
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` | The monitor: status board, the model chart, giants vs swarms, botnets, shields, where attacks come from, Learn the basics, Can we stop them, The read, digest teaser, Get into it, sources. Static words live here; numbers come from the data file. |
-| `data/monitor.js` | **Every number on the page** (`window.FLARE`): KPIs, record attacks, Cloudflare capacity, model rates, timeline, botnet and shield cards, source countries, and `SOURCES` (the numbered reference list). `[n]` in any text points at `SOURCES[n]`. |
+| `index.html` | The page. At the top, the charts (storm, records, spear vs shield, giants and swarms, botnets, shield wall, where the bots sit); below them, the monitor: status board, the model chart, giants vs swarms, botnets, shields, where attacks come from, Learn the basics, Can we stop them, The read, digest teaser, Get into it, sources. Static words live here; numbers come from the data file. |
+| `data/monitor.js` | **Every number on the page** (`window.FLARE`): KPIs, record attacks, Cloudflare capacity, model rates, timeline, botnet and shield cards, source countries, and `SOURCES` (the numbered reference list), and `charts` (facts the charts need as plain numbers). `[n]` in any text points at `SOURCES[n]`. |
 | `assets/flare.js` | Draws the page from the data file. Plain SVG charts, no libraries. |
+| `assets/charts-host.js`, `assets/charts-calcs.js`, `assets/charts.js`, `assets/charts.css` | The charts at the top of the page. `charts-host.js` turns `data/monitor.js` into the rows each chart reads, `charts-calcs.js` works out the shares, multiples and projections, `charts.js` draws them with d3. No numbers live in these files. |
+| `assets/d3.min.js` | d3 v7.9.2 (ISC license, `assets/d3-LICENSE.txt`). Only the charts use it. |
 | `assets/flare.css` | The look: the Anthropic IPO guide's system (outlined Anton title, Bungee heads, Space Mono body, Caveat notes, numbered sections), recolored as a solar flare (ember black, orange, amber, red, one cool blue for defense). |
 | `assets/fonts/` | Anton, Bungee, Caveat, Space Mono (SIL OFL), copied from findastra.github.io/anthropic-ipo. |
 | `assets/photostar.svg`, `assets/claude-spark.png` | Astra's unified footer art. |
@@ -31,7 +33,9 @@ weekly digest on there and use the Anthropic IPO style").
 3. Update `data/monitor.js` only when a source gives a new number: a new record goes in `records`, `kpis` and `timeline`;
    a new quarterly report updates `latestReport`, `nextReport`, `kpis`, `giants`, `swarms`; a new capacity figure goes
    in `capacity` and, if the rate changes, `model.capacityRate`. Add every new source to `SOURCES` (append; never
-   renumber). Change `asOf`, `updated` and `nextCheck` every run.
+   renumber). Change `asOf`, `updated` and `nextCheck` every run. `charts` copies some facts as plain numbers
+   (quarterly figures, botnet sizes and attack commands, shield capacities): when one of those facts changes, change it
+   there too. A new quarterly report replaces `charts.q3`, and the chart text in `index.html` that names the quarter.
 4. If anything visible changed, bump every `?v=` in `index.html` and `digest/index.html` (date + letter).
 5. Check the page in a browser at phone width: no console errors, no sideways scroll, footer on one line.
 6. Commit to `main` with a message like `Weekly digest 2026-12-10`.
@@ -52,3 +56,4 @@ weekly digest on there and use the Anthropic IPO style").
 
 Built with Claude (Claude Opus 5.5, `claude-opus-5-5`), 2026-12-03: the monitor, the model, the digest and the
 weekly update.
+Charts added at the top of the page with Claude, 2026-12-13, from the Flare charts dashboard Astra asked for.

@@ -1,0 +1,128 @@
+/* Flare Watch: the charts at the top of the page. By Astra. Same look as flare.css: ember black, flare orange,
+   one cool blue for defense. Uses the fonts flare.css loads. Built with Claude, 2026-12-04; moved onto the site 2026-12-13. */
+
+.fw{
+  --bg:#17110e;--card:#1e1511;--card2:#261b16;--line:#43302a;--grid:#33251f;
+  --ember:#ff563a;--flare:#ff8a2b;--amber:#d38a0c;--gold:#ffe08a;--ice:#26a6e6;--icehi:#7fd8ff;
+  --ink:#fff0e2;--mut:#c9ab96;--dim:#8f7565;--off:#6f5d52;
+  position:relative;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:SM,ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;
+  padding:clamp(18px,4.5vw,56px) clamp(14px,4.5vw,56px) 28px;
+}
+.fw *{box-sizing:border-box}
+.fw a{color:inherit}
+.fw b{font-weight:700}
+.fw-hot{color:#ff7a5f}.fw-cool{color:var(--icehi)}.fw-gold{color:var(--gold)}
+
+
+/* header */
+.fw-hero{max-width:1100px;margin:0 auto}
+.fw-kicker{margin:0;font-family:Blk,Impact,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--flare)}
+.fw-stack{position:relative;display:block;margin:14px 0 0;font-family:Abl,Impact,'Arial Narrow',sans-serif;font-weight:400;
+  font-size:clamp(64px,15.5vw,184px);line-height:.92;letter-spacing:.01em;--o:.034em;text-transform:uppercase}
+.fw-stack span{display:block;color:transparent;-webkit-text-stroke:2.4px var(--gold);white-space:nowrap}
+.fw-stack .l1{position:relative;z-index:3;color:var(--bg)}
+.fw-stack .l2,.fw-stack .l3{position:absolute;left:0;top:0}
+.fw-stack .l2{-webkit-text-stroke-color:var(--flare);transform:translate(var(--o),var(--o));z-index:2}
+.fw-stack .l3{-webkit-text-stroke-color:var(--ember);transform:translate(calc(var(--o)*2),calc(var(--o)*2));z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .fw-stack .l3{animation:fwBreathe 3.2s ease-in-out infinite}
+}
+@keyframes fwBreathe{50%{filter:drop-shadow(0 0 14px rgba(255,86,58,.75))}}
+.fw-lede{margin:26px 0 0;max-width:820px;font-size:clamp(16px,2.1vw,20px);line-height:1.55}
+.fw-lede b{font-family:Blk,Impact,sans-serif;font-weight:400;font-size:1.08em}
+.fw-nav{display:flex;flex-wrap:wrap;gap:6px 0;margin:22px 0 0;font-family:Blk,Impact,sans-serif;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+.fw-nav a{text-decoration:none;color:var(--ink);padding:0 10px;border-left:2px solid var(--line)}
+.fw-nav a:first-child{border-left:0;padding-left:0}
+.fw-nav a:hover,.fw-nav a:focus-visible{color:var(--flare);outline:none}
+
+/* sections */
+.fw-sec{max-width:1100px;margin:clamp(44px,7vw,84px) auto 0}
+.fw-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.fw-num{font-family:Blk,Impact,sans-serif;font-size:22px;color:var(--ember);text-shadow:0 0 18px rgba(255,86,58,.55)}
+.fw-head h2{margin:0;font-family:Blk,Impact,sans-serif;font-weight:400;font-size:clamp(20px,3.4vw,30px);line-height:1.15;color:var(--gold);letter-spacing:.3px;text-transform:uppercase}
+.fw-tag{font-size:12px;color:var(--mut)}
+.fw-text{margin:12px 0 0;max-width:820px;color:var(--ink)}
+.fw-text b{color:var(--gold)}
+.fw-note{margin:10px 0 0;font-size:12px;color:var(--mut);max-width:820px}
+.fw-hand{font-family:HW,'Comic Sans MS',cursive;font-weight:700}
+.fw-card{position:relative;margin:16px 0 0;background:linear-gradient(180deg,rgba(38,27,22,.86),rgba(26,19,15,.92));border:1px solid var(--line);border-radius:14px;padding:14px}
+.fw-chart{min-height:260px}
+.fw-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.fw-grid2 > .fw-card{margin:0}
+.fw-sub{margin:0 0 4px;font-family:Blk,Impact,sans-serif;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:var(--ink)}
+.fw-subnote{margin:0;font-size:12px;color:var(--mut)}
+
+/* legends */
+.fw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mut)}
+.fw-legend li{display:inline-flex;align-items:center;gap:7px}
+.fw-key{display:inline-block;width:18px;height:0;border-top:2px solid}
+.fw-key.dash{border-top-style:dashed}
+.fw-dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.fw-sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+.k-ember{border-color:var(--ember)}.k-ice{border-color:var(--ice)}.k-amber{border-color:var(--amber)}
+.b-ember{background:var(--ember)}.b-ice{background:var(--ice)}.b-amber{background:var(--amber)}.b-off{background:var(--off)}
+
+/* chart chrome */
+.fw svg{display:block;max-width:100%;overflow:visible}
+.fw .ax text{fill:var(--mut);font-family:SM,ui-monospace,monospace;font-size:11px;font-variant-numeric:tabular-nums}
+.fw .ax path,.fw .ax line{stroke:var(--grid)}
+.fw .gridl line{stroke:var(--grid);stroke-width:1}
+.fw .gridl path{display:none}
+.fw .lbl{fill:var(--ink);font-family:SM,ui-monospace,monospace;font-size:12px}
+.fw .lbl-b{fill:var(--ink);font-family:Blk,Impact,sans-serif;font-size:13px}
+.fw .lbl-m{fill:var(--mut);font-family:SM,ui-monospace,monospace;font-size:11px}
+.fw .lbl-h{fill:var(--gold);font-family:HW,'Comic Sans MS',cursive;font-weight:700;font-size:20px}
+.fw .hit{fill:transparent;cursor:pointer}
+.fw .hit:focus{outline:none}
+.fw .mk{transition:filter .15s ease}
+.fw .mk.on{filter:brightness(1.35)}
+
+/* tooltip */
+.fw-tip{position:absolute;z-index:5;pointer-events:none;min-width:150px;max-width:260px;padding:9px 11px;border-radius:10px;
+  background:rgba(23,17,14,.96);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:12px;line-height:1.45;color:var(--mut);opacity:0;transition:opacity .12s}
+.fw-tip.on{opacity:1}
+.fw-tip .v{display:block;font-family:Blk,Impact,sans-serif;font-size:17px;color:var(--ink)}
+.fw-tip .r{display:flex;align-items:center;gap:7px;margin-top:3px}
+.fw-tip .r b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.fw-tip .s{display:block;margin-top:5px;color:var(--dim);font-size:11px}
+
+/* the storm */
+.fw-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.fw-btn{font-family:Blk,Impact,sans-serif;font-size:12px;letter-spacing:.4px;color:var(--ink);background:rgba(23,17,14,.7);border:2px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+.fw-btn[aria-pressed='true']{border-color:var(--ember);color:#ffb3a3;box-shadow:0 0 14px rgba(255,86,58,.35)}
+.fw-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fw-stormbox{min-height:340px;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#2a1a12 0%,#140e0b 70%)}
+.fw-stormbox canvas{display:block;width:100%;height:100%}
+.fw-count{position:absolute;left:14px;top:12px;pointer-events:none}
+.fw-count .n{display:block;font-family:Blk,Impact,sans-serif;font-size:clamp(28px,5.5vw,44px);line-height:1;color:var(--ink);text-shadow:0 0 22px rgba(255,86,58,.7)}
+.fw-count .t{font-size:12px;color:var(--mut)}
+.fw-shieldlbl{position:absolute;right:14px;bottom:10px;font-size:11px;color:var(--icehi);text-align:right;pointer-events:none}
+
+/* botnets */
+.fw-swarm{min-height:420px}
+.fw .twinkle{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .fw .twinkle{animation:fwTwinkle 2.6s ease-in-out infinite}
+  .fw .flick{animation:fwFlick 1.9s ease-in-out infinite}
+  .fw .pulse{animation:fwPulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes fwTwinkle{50%{opacity:.25}}
+@keyframes fwFlick{50%{opacity:.55}}
+@keyframes fwPulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+
+.fw-failed{display:block;padding:24px 8px;color:var(--mut);font-size:13px;text-align:center}
+
+@media (max-width:520px){
+  .fw{font-size:14px}
+  .fw-card{padding:10px}
+  .fw-stack span{-webkit-text-stroke-width:1.8px}
+}
+@media print{
+  .fw-controls{display:none}
+}
+
+/* On the site: the charts sit on the page's own sky (flare.css .sky), above the monitor. */
+.fw{z-index:1;max-width:1120px;margin:0 auto;background:transparent}
+#flare-charts + .wrap{margin-top:30px;border-top:2px dashed #43302a}
+#flare-watch{scroll-margin-top:16px}
