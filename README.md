@@ -3,7 +3,9 @@
 **An independent monitor of the internet's biggest DDoS attacks, the botnets behind them and the shields that stop
 them.** By Astra. Live at **https://findastra.github.io/cloudflaring/** once GitHub Pages is on.
 
-- **The monitor** (`index.html`): status board, a model of where attack sizes are heading against Cloudflare's
+- **The charts** (top of `index.html`): seven animated charts on record attacks, Cloudflare's capacity, the 2026
+  shift from giants to swarms, the botnets, the shield wall and where the bots sit. Drawn with d3 from `data/monitor.js`.
+- **The monitor** (`index.html`, below the charts): status board, a model of where attack sizes are heading against Cloudflare's
   capacity, the 2026 shift from giant attacks to swarms, botnet and shield cards, where attacks come from, a plain-words
   explainer, the analysis, and a path into the field.
 - **The weekly digest** (`digest/`): every Thursday, what happened in DDoS attacks and botnets that week, with a link

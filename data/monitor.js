@@ -66,8 +66,8 @@ window.FLARE = {
     { when: 'Feb 2027', what: 'Q4 report', sub: 'expected', kind: 'next' }
   ],
 
-  giants: { title: 'Giants: attacks over 1 Tbps', bars: [ { label: 'Q1 26', n: 130 }, { label: 'Q2 26', n: 805 }, { label: 'Q3 26', n: 251 } ], note: 'Botnet takedown: Mar 19', src: [39, 1] },
-  swarms: { title: 'Swarms: network-layer attacks (millions)', bars: [ { label: '2024', n: 11.4 }, { label: '2025', n: 34.4 }, { label: '2026*', n: 41.4 } ], note: '*Jan to Sep only (23.2M + 18.2M)', src: [3, 2, 1] },
+  giants: { title: 'Giants: attacks over 1 Tbps', bars: [ { label: 'Q1 26', n: 130, src: 39 }, { label: 'Q2 26', n: 805, src: 39 }, { label: 'Q3 26', n: 251, src: 1 } ], note: 'Botnet takedown: Mar 19', src: [39, 1] },
+  swarms: { title: 'Swarms: network-layer attacks (millions)', bars: [ { label: '2024', n: 11.4, src: 3, note: 'full year' }, { label: '2025', n: 34.4, src: 3, note: 'full year' }, { label: '2026*', n: 41.4, src: 1, note: 'January to September only: 23.2M in H1 [2] plus 18.2M in Q3 [1]' } ], note: '*Jan to Sep only (23.2M + 18.2M)', src: [3, 2, 1] },
 
   botnets: [
     { name: 'Aisuru', aka: 'AIRASHI', status: 'Disrupted', statusDate: 'Mar 19, 2026', kind: 'down',
@@ -125,6 +125,37 @@ window.FLARE = {
     { name: 'Police', stat: '21', statLabel: 'countries in Operation PowerOFF', text: 'Went after 75,000+ DDoS-for-hire customers, took down 53 domains, 4 arrests. The US, Canada and Germany hit the four big botnets on Mar 19. [2][12]' }
   ],
   alsoShields: 'Also in the business: Google Cloud Armor, Imperva, Radware, NETSCOUT, Fastly and Gcore.',
+
+  // The charts at the top of the page (assets/charts.js) need some facts above as plain numbers. They are copied
+  // from the sourced text above: when one of those facts changes, change it here too. src = the SOURCES index.
+  // Giants, swarms, records, capacity, model and sources are read straight from their blocks above.
+  charts: {
+    q3: [
+      { metric: 'attacks_per_hour', value: 8226, label: 'Network-layer attacks per hour, 2026 Q3', src: 1 },
+      { metric: 'attacks_over_1tbps', value: 251, label: 'Attacks over 1 Tbps, 2026 Q3', src: 1 },
+      { metric: 'pct_over_in_10_min', value: 96, label: 'Share of Q3 attacks over in under 10 minutes (%)', src: 1 },
+      { metric: 'pct_under_1gbps', value: 98, label: 'Share of Q3 attacks under 1 Gbps (%)', src: 1 }
+    ],
+    // devices: size of the botnet; commands: attack commands it issued (all from the US Justice Department [12]).
+    // Leave a number out when no source gives one.
+    botnets: [
+      { name: 'Kimwolf', status: 'Disrupted', since: 'Mar 19, 2026', devices: 1800000, devicesText: '1.8 million+', commands: 25000, commandsText: 'more than 25,000', what: 'Android TV boxes, 222 countries', src: 13, commandsSrc: 12 },
+      { name: 'Aisuru', status: 'Disrupted', since: 'Mar 19, 2026', devices: 300000, devicesText: 'about 300,000', commands: 200000, commandsText: 'more than 200,000', what: 'TOTOLINK routers; behind the 29.7 and 31.4 Tbps records', src: 11, commandsSrc: 12 },
+      { name: 'Dysphoria', status: 'Active', since: 'since Mar 2026', devices: 200000, devicesText: 'about 200,000', what: 'control servers hidden behind blockchain names', src: 16 },
+      { name: 'FlyLegit', status: 'New', since: 'alert Nov 27, 2026', devices: 2015, devicesText: 'about 2,015', what: 'weak Telnet passwords, an old home-router bug', src: 19 },
+      { name: 'JackSkid', status: 'Disrupted', since: 'Mar 19, 2026', commands: 90000, commandsText: 'more than 90,000', what: 'grew through residential proxy networks', src: 12, commandsSrc: 12 },
+      { name: 'Mossad', status: 'Disrupted', since: 'Mar 19, 2026', commands: 1000, commandsText: 'about 1,000', what: 'Android devices with ADB left open', src: 12, commandsSrc: 12 },
+      { name: 'Evooo1Bot', status: 'Active', since: 'since Jul 2026', what: 'Mirai descendant, routers turned into proxies', src: 17 }
+    ],
+    // side: Shield (capacity to absorb attacks) or Attack (one attack's peak). tbps on one scale.
+    shields: [
+      { name: 'Akamai edge', side: 'Shield', tbps: 1000, text: '1,000+ Tbps edge capacity', src: 20 },
+      { name: 'Cloudflare network', side: 'Shield', tbps: 500, text: '500 Tbps network capacity, 330+ cities', src: 4 },
+      { name: 'Record attack (Aisuru-Kimwolf)', side: 'Attack', tbps: 31.4, text: '31.4 Tbps for 35 seconds, Nov 2025', src: 3 },
+      { name: 'Akamai Prolexic scrubbing', side: 'Shield', tbps: 20, text: '20+ Tbps dedicated, 32+ centers', src: 20 },
+      { name: 'Attack on Azure (Aisuru)', side: 'Attack', tbps: 15.72, text: '15.72 Tbps from about 500,000 addresses', src: 18 }
+    ]
+  },
 
   // Where attack traffic comes from: where hijacked devices and proxies sit, not where attackers live [32]
   sources: {

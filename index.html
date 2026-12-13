@@ -19,12 +19,105 @@
 <meta name="theme-color" content="#17110e">
 <link rel="icon" href="assets/photostar.svg">
 <link rel="canonical" href="https://findastra.github.io/cloudflaring/">
-<link rel="stylesheet" href="assets/flare.css?v=20261203a">
+<link rel="stylesheet" href="assets/flare.css?v=20261213a">
+<link rel="stylesheet" href="assets/charts.css?v=20261213a">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="fl a"></div><div class="fl b"></div><div class="fl c"></div></div>
+<div class='fw' id='flare-charts'>
+  <header class='fw-hero' id='charts'>
+    <p class='fw-kicker'>Flare Watch · the charts · by Astra</p>
+    <h1 class='fw-stack' aria-label='Flare charts'><span class='l1'>Flare charts</span><span class='l2' aria-hidden='true'>Flare charts</span><span class='l3' aria-hidden='true'>Flare charts</span></h1>
+    <p class='fw-lede' data-read lang='en'>The biggest DDoS attack ever disclosed peaked at <b class='fw-hot'><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='record_tbps' data-row='0'>—</span> Tbps</b>. Cloudflare's network holds <b class='fw-cool'><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='capacity_tbps' data-row='0'>—</span> Tbps</b>, so the record filled just <b class='fw-gold'><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='share_pct' data-row='0'>—</span>%</b> of it. Charts on the attacks, the botnets behind them and the shields that stop them.</p>
+    <p class='fw-note'>Percentages, multiples and drops on these charts are worked out from the sourced numbers. Every source is listed at the bottom of the page.</p>
+    <nav class='fw-nav' aria-label='Charts'><a href='#c-storm'>Storm</a><a href='#c-records'>Records</a><a href='#c-race'>Race</a><a href='#c-giants'>Giants</a><a href='#c-botnets'>Botnets</a><a href='#c-shields'>Shields</a><a href='#c-where'>Where</a><a href='#flare-watch'>Flare Watch</a><a href='#sources'>Sources</a></nav>
+  </header>
+
+  <section class='fw-sec' id='c-storm'>
+    <div class='fw-head'><span class='fw-num'>01</span><h2>The storm</h2><span class='fw-tag'>one spark, one attack</span></div>
+    <p class='fw-text' data-read lang='en'>Every spark is one network-layer DDoS attack, at the 2026 Q3 average of <b><span class='dash-skeleton' data-draw='stat' data-source='q3_2026' data-field='value' data-where='metric=attacks_per_hour'>—</span> an hour</b>, slamming into a shield. The big sparks are the rare ones: <b><span class='dash-skeleton' data-draw='stat' data-source='q3_2026' data-field='value' data-where='metric=pct_under_1gbps'>—</span>%</b> of attacks stayed under 1 Gbps, and <b><span class='dash-skeleton' data-draw='stat' data-source='q3_2026' data-field='value' data-where='metric=pct_over_in_10_min'>—</span>%</b> were over within 10 minutes.</p>
+    <div class='fw-controls' role='group' aria-label='Storm speed'>
+      <button type='button' class='fw-btn' data-speed='1' aria-pressed='false'>Real time</button>
+      <button type='button' class='fw-btn' data-speed='10' aria-pressed='false'>10× speed</button>
+      <button type='button' class='fw-btn' data-speed='60' aria-pressed='true'>60× speed</button>
+    </div>
+    <div class='fw-card fw-stormbox dash-skeleton' id='storm-chart' data-draw='storm' data-source='q3_2026' role='img' aria-label='Animated storm: one spark for each DDoS attack at Q3 2026’s average rate, each hitting a blue shield ring and burning out.'>—</div>
+    <p class='fw-note'>A simulation at the average rate, not live traffic. The counter shows how many attacks that rate adds up to since you opened this page, at the chosen speed.</p>
+  </section>
+
+  <section class='fw-sec' id='c-records'>
+    <div class='fw-head'><span class='fw-num'>02</span><h2>Records went vertical</h2><span class='fw-tag'>peak size of each record attack, Tbps</span></div>
+    <p class='fw-text' data-read lang='en'>Each flare was a new public record the day Cloudflare announced it. From the first flare to the last, the record grew <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='record_growth_x' data-row='0'>—</span>×</b>. Every one was stopped automatically.</p>
+    <div class='fw-card fw-chart dash-skeleton' id='records-chart' data-draw='spikes' data-source='records' role='img' aria-label='Spike chart of record DDoS attacks from September 2024 to November 2025, rising from 3.8 to 31.4 terabits per second.'>—</div>
+  </section>
+
+  <section class='fw-sec' id='c-race'>
+    <div class='fw-head'><span class='fw-num'>03</span><h2>Spear vs shield</h2><span class='fw-tag'>record attacks against Cloudflare's capacity, log scale</span></div>
+    <p class='fw-text' data-read lang='en'>Cloudflare's network grew <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='capacity_growth_x' data-row='0'>—</span>×</b> since 2020. At the decade's pace for records (<b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='base_rate_pct' data-row='0'>—</span>%</b> a year), the record reaches about <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='base_horizon_tbps' data-row='0'>—</span> Tbps</b> by the end of 2030, while capacity grows <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='capacity_rate_pct' data-row='0'>—</span>%</b> a year to about <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='capacity_horizon_pbps' data-row='0'>—</span> Pbps</b>. But if 2025's boom pace came back (<b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='boom_x' data-row='0'>—</span>×</b> a year), one attack would match the whole network around <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='boom_meets_when' data-row='0'>—</span></b>, at about <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='boom_meets_pbps' data-row='0'>—</span> Pbps</b>.</p>
+    <div class='fw-card fw-chart dash-skeleton' id='race-chart' data-draw='race' data-source='records capacity paths stats' role='img' aria-label='Log-scale chart: record attacks and Cloudflare capacity since 2020, with dashed projections to 2030. The boom-pace projection hits the capacity line around 2028.'>—</div>
+    <ul class='fw-legend' aria-label='Legend'>
+      <li><span class='fw-key k-ember'></span>Record attacks</li>
+      <li><span class='fw-key k-ice'></span>Cloudflare capacity</li>
+      <li><span class='fw-key dash k-amber'></span>Records at the decade's pace</li>
+      <li><span class='fw-key dash k-ember'></span>Records at 2025's boom pace</li>
+      <li><span class='fw-key dash k-ice'></span>Capacity at its current pace</li>
+    </ul>
+    <p class='fw-note'>Dashed lines extrapolate Cloudflare's own published growth rates. They are not a forecast by Cloudflare or anyone else.</p>
+  </section>
+
+  <section class='fw-sec' id='c-giants'>
+    <div class='fw-head'><span class='fw-num'>04</span><h2>Giants fell, swarms rose</h2><span class='fw-tag'>2026: fewer monsters, more mosquitoes</span></div>
+    <p class='fw-text' data-read lang='en'>Police in the US, Canada and Germany took down four big IoT botnets on March 19, 2026. Attacks over 1 Tbps then fell <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='giants_drop_pct' data-row='0'>—</span>%</b> from Q2 to Q3. Small attacks kept piling up: <b><span class='dash-skeleton' data-draw='stat' data-source='swarms' data-field='millions' data-where='period=2026'>—</span> million</b> network-layer attacks from January to September 2026, already more than the <b><span class='dash-skeleton' data-draw='stat' data-source='swarms' data-field='millions' data-where='period=2025'>—</span> million</b> in all of 2025.</p>
+    <div class='fw-grid2' style='margin-top:16px'>
+      <div class='fw-card'>
+        <p class='fw-sub'>Giants: attacks over 1 Tbps</p>
+        <p class='fw-subnote'>per quarter, 2026</p>
+        <div class='fw-chart dash-skeleton' style='min-height:240px' id='giants-chart' data-draw='giants' data-source='giants' role='img' aria-label='Column chart of attacks over 1 Tbps per quarter in 2026: 130 in Q1, 805 in Q2, 251 in Q3.'>—</div>
+      </div>
+      <div class='fw-card'>
+        <p class='fw-sub'>Swarms: network-layer attacks</p>
+        <p class='fw-subnote'>millions per year; 2026 is January to September only</p>
+        <div class='fw-chart dash-skeleton' style='min-height:240px' id='swarms-chart' data-draw='swarms' data-source='swarms' role='img' aria-label='Column chart of network-layer DDoS attacks: 11.4 million in 2024, 34.4 million in 2025, 41.4 million in the first nine months of 2026.'>—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class='fw-sec' id='c-botnets'>
+    <div class='fw-head'><span class='fw-num'>05</span><h2>The botnets</h2><span class='fw-tag'>each dot is <span data-draw='dotscale'>—</span> hijacked devices</span></div>
+    <p class='fw-text' data-read lang='en'>Kimwolf alone held <b><span class='dash-skeleton' data-draw='stat' data-source='botnets' data-field='devices_text' data-where='name=Kimwolf'>—</span></b> devices, mostly cheap Android TV boxes. Police knocked it out with Aisuru, JackSkid and Mossad, but new botnets moved in within days.</p>
+    <div class='fw-card fw-swarm dash-skeleton' id='botnets-chart' data-draw='swarm' data-source='botnets' role='img' aria-label='Dot clusters sized by infected devices: Kimwolf about 1.8 million, Aisuru about 300,000, Dysphoria about 200,000, FlyLegit about 2,015.'>—</div>
+    <ul class='fw-legend' aria-label='Status'>
+      <li><span class='fw-dot b-off'></span>✕ Disrupted by police</li>
+      <li><span class='fw-dot b-ember'></span>▲ Active</li>
+      <li><span class='fw-dot b-amber'></span>● New this week</li>
+    </ul>
+    <div class='fw-card'>
+      <p class='fw-sub'>Attack commands before the takedown</p>
+      <p class='fw-subnote'>as counted by the US Justice Department</p>
+      <div class='fw-chart dash-skeleton' style='min-height:150px' id='commands-chart' data-draw='commands' data-source='botnets' role='img' aria-label='Bar chart of attack commands: Aisuru more than 200,000, JackSkid more than 90,000, Kimwolf more than 25,000, Mossad about 1,000.'>—</div>
+    </div>
+  </section>
+
+  <section class='fw-sec' id='c-shields'>
+    <div class='fw-head'><span class='fw-num'>06</span><h2>The shield wall</h2><span class='fw-tag'>capacity and attacks on one scale, Tbps</span></div>
+    <p class='fw-text' data-read lang='en'>Drawn to scale, the biggest attacks are slivers. The record is <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='share_pct' data-row='0'>—</span>%</b> of Cloudflare's network and <b><span class='dash-skeleton' data-draw='stat' data-source='stats' data-field='share_biggest_shield_pct' data-row='0'>—</span>%</b> of Akamai's edge.</p>
+    <div class='fw-card fw-chart dash-skeleton' style='min-height:200px' id='shields-chart' data-draw='shields' data-source='shields' role='img' aria-label='Bar chart on one Tbps scale: Akamai edge over 1,000, Cloudflare 500, record attack 31.4, Akamai Prolexic over 20, attack on Azure 15.72.'>—</div>
+    <ul class='fw-legend' aria-label='Legend'>
+      <li><span class='fw-sq b-ice'></span>Shield capacity</li>
+      <li><span class='fw-sq b-ember'></span>Attack</li>
+    </ul>
+    <p class='fw-note'>Capacity is a global total. Real headroom is thinner: what counts is capacity near wherever the bots cluster.</p>
+  </section>
+
+  <section class='fw-sec' id='c-where'>
+    <div class='fw-head'><span class='fw-num'>07</span><h2>Where the bots sit</h2><span class='fw-tag'>Kimwolf's infected devices by country</span></div>
+    <p class='fw-text' data-read lang='en'>Botnets live wherever cheap, unpatched devices are. In the first half of 2026 the top DDoS sources were Brazil (<b><span class='dash-skeleton' data-draw='stat' data-source='ddos_sources_h1' data-field='pct' data-where='country=Brazil'>—</span>%</b>) and the United States (<b><span class='dash-skeleton' data-draw='stat' data-source='ddos_sources_h1' data-field='pct' data-where='country=United States'>—</span>%</b>), with Indonesia third.</p>
+    <div class='fw-card fw-chart dash-skeleton' style='min-height:230px' id='where-chart' data-draw='where' data-source='kimwolf_countries kimwolf_rest' role='img' aria-label='Bar chart of Kimwolf infections: Brazil 14.63%, India 12.71%, United States 9.58%, Argentina 7.19%, South Africa 3.85%, rest of the world 52.04%.'>—</div>
+    <p class='fw-note'>These are where hijacked devices and proxies sit, not where the attackers live.</p>
+  </section>
+</div>
 <main class="wrap">
-  <header>
+  <header id="flare-watch">
     <div class="kick">Independent DDoS monitor <i>·</i> from Cloudflare's public reports <i>·</i> by Astra</div>
     <h1 class="stack" id="title" aria-label="Flare Watch"><span class="l1">FLARE WATCH</span><span class="l2" aria-hidden="true">FLARE WATCH</span><span class="l3" aria-hidden="true">FLARE WATCH</span></h1>
     <div class="live">
@@ -211,10 +304,14 @@
   </section>
 
   <p class="disc">Independent project by Astra. Not affiliated with, sponsored or endorsed by Cloudflare, Inc. or any company named here; Cloudflare is a trademark of Cloudflare, Inc. Numbers come from the public sources above. Projections are our extrapolations, not anyone's forecast. Nothing here is investment advice.</p>
-  <p class="credits">Built with Claude (Opus 5.5), Dec 3, 2026 · fonts: Anton, Bungee, Caveat, Space Mono (SIL OFL)</p>
+  <p class="credits">Built with Claude (Opus 5.5), Dec 3, 2026 · charts added Dec 13, 2026, drawn with d3 (ISC license) · fonts: Anton, Bungee, Caveat, Space Mono (SIL OFL)</p>
   <footer class="foot"><span class="ft">By Astra</span><img class="sp" src="assets/claude-spark.png" alt=""><img class="star" src="assets/photostar.svg" alt="photostar"><img class="sp" src="assets/claude-spark.png" alt=""><span class="ft">Find Out More</span><a href="https://github.com/findastra" title="GitHub: findastra"><svg viewBox="0 0 24 24" class="gh" aria-label="GitHub"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.830c.56.1.77-.24.77-.54v-2.09c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.160 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.4-1.23.71-1.51-2.51-.29-5.150-1.260-5.150-5.58 0-1.23.44-2.24 1.16-3.030-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.7 10.7 0 0 1 12 6.12c.95 0 1.9.13 2.8.38 2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.65 5.29-5.17 5.57.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a></footer>
 </main>
-<script src="data/monitor.js?v=20261203a"></script>
-<script src="assets/flare.js?v=20261203a"></script>
+<script src="data/monitor.js?v=20261213a"></script>
+<script src="assets/flare.js?v=20261213a"></script>
+<script src="assets/d3.min.js?v=20261213a"></script>
+<script src="assets/charts-host.js?v=20261213a"></script>
+<script src="assets/charts-calcs.js?v=20261213a"></script>
+<script src="assets/charts.js?v=20261213a"></script>
 </body>
 </html>
